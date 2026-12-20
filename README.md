@@ -10,8 +10,8 @@ Clipadi Analytics tracks clips, connected YouTube channels, shared campaigns, pe
 - Channel performance based on the signed-in user's connected YouTube channels
 - Add clips using a required YouTube URL; supported video statistics are fetched automatically
 - Personalized growth insights from the user's own clip performance, including views gained since refresh, engaged-view rate, retention, audience response, subscriber conversion, and Clipadi review follow-up
-- Refresh result and time shown at the top of Overview; manual refresh updates full available analytics and earnings, while basic YouTube video stats refresh automatically every 10 minutes while the signed-in page is open and visible
-- Overview shows two independent change lines for every metric: bold change since the last manual refresh, and normal-weight change since the previous automatic refresh
+- Refresh result and time shown at the top of Overview; manual refresh updates full available analytics and earnings, while basic YouTube video stats refresh automatically every 10 minutes on the server, even when the page is closed
+- Overview always shows two separate change lines for every metric: bold change since the last manual refresh, and normal-weight change since the previous automatic refresh; an em dash marks a comparison that has not run yet
 - Separate Insights page with same-age snapshots, recent view pace, slowdown and 1K estimates, duration/campaign/channel/weekday/topic comparisons, and manual Clipadi earnings yield. History starts with the first refresh after this update, so time-based comparisons need enough later refreshes.
 - Optional topic or series labels; per-clip daily refresh history is saved with the private cloud workspace and included in JSON backups
 - Shared campaign catalogue: the Clipadi campaign manager publishes campaigns and users choose one when adding a clip
@@ -28,6 +28,19 @@ Clipadi Analytics tracks clips, connected YouTube channels, shared campaigns, pe
 3. Set the function secrets `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET`, `GOOGLE_REDIRECT_URI`, and `YT_TOKEN_ENCRYPTION_KEY` in Supabase Edge Function Secrets. Never put the client secret or encryption key in the website or GitHub.
 4. Add the function URL as an authorized redirect URI in the Google web OAuth client.
 5. The site contains the Supabase project URL and publishable key. Users sign into Clipadi, connect their own YouTube channels, and their clip records sync to their account.
+
+
+## Background refresh while the page is closed
+
+The browser cannot refresh YouTube after it closes. A Supabase Edge Function and Supabase Cron job now handle basic YouTube views, likes, comments, and duration every 10 minutes. Full YouTube Analytics and estimated revenue remain on the manual refresh button.
+
+1. In Supabase Dashboard > Database > Extensions, enable `pg_cron`, `pg_net`, and `pgcrypto`.
+2. In Supabase Dashboard > Edge Functions, click `Deploy a new function` > `Via Editor`, name it `youtube-refresh`, and upload `youtube-refresh-function.zip` (or paste `supabase/functions/youtube-refresh/index.ts`). Turn off JWT verification for this function and deploy it.
+3. In SQL Editor, run `background_refresh_secret.sql` once. Copy its returned value into Edge Functions > Secrets as `YT_REFRESH_CRON_SECRET`. Keep that value private and do not rerun the secret creation query.
+4. Run `background_refresh.sql` to schedule the signed refresh call every ten minutes.
+5. Check `cron.job_run_details` in Supabase or the `youtube-refresh` Function Logs to confirm successful runs.
+
+The job refreshes all signed-in users who have saved linked videos and working YouTube channel connections. If Google access expires, reconnect that channel from Clipadi.
 
 ## YouTube data availability
 
