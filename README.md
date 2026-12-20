@@ -11,7 +11,7 @@ A responsive browser-based tracker for four Clipadi publishing channels:
 - Clip records with YouTube Studio metrics
 - Campaign records and deadlines
 - Channel-level performance summaries
-- Eligible views and estimated earnings
+- Eligible views, manually entered Clipadi earnings for clips at 1,000+ views, and separate YouTube estimated revenue
 - JSON backup and restore
 - Optional Supabase email/password authentication and cloud sync
 - Optional YouTube read-only import for up to four YouTube channels, video statistics, Shorts analytics, and estimated revenue
@@ -41,6 +41,6 @@ Row-level security in `schema.sql` restricts each signed-in user to their own wo
 - YouTube access is read-only. Google consent is requested in the browser; the access token is kept only in memory and is not saved to Supabase or local storage. You must reconnect after a page refresh or on another device.
 - Add the OAuth client ID in Settings & backup, label and connect each YouTube channel slot, then select the matching slot on each clip and choose Refresh video stats. Only clips with a saved YouTube URL and selected slot can be matched. Stats update the clip record and then follow the existing Supabase cloud sync.
 - YouTube Analytics estimates can be delayed and are not guaranteed to match finalized YouTube Studio payments.
-- Estimated earnings = eligible views × rate / 1,000. Actual campaign payments may differ.
+- Clipadi earnings are entered as the actual amount per clip after it reaches 1,000 views. Clips below 1,000 views count as ₹0. YouTube estimated revenue stays separate.
 - Cloud sync becomes active only after you configure Supabase and sign in.
 - For production deployment, host the files on a static HTTPS host (for example, Cloudflare Pages, Netlify, or Vercel). Do not share your Supabase credentials.

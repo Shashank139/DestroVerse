@@ -50,7 +50,7 @@ button,input,select,textarea{font:inherit}button{cursor:pointer}.shell{display:f
   </section>
   <section id="earningsPage" class="hidden">
     <div class="grid" id="earningMetrics"></div>
-    <div class="section"><div class="section-head"><h2>Earning clips</h2></div><div class="tablewrap"><table class="table"><thead><tr><th>Clip</th><th>Campaign</th><th>Eligible views</th><th>Rate / 1K</th><th>Clipadi amount</th><th>YouTube estimated revenue</th><th>Status</th></tr></thead><tbody id="earningRows"></tbody></table></div></div>
+    <div class="section"><div class="section-head"><h2>Earning clips</h2></div><p class="muted">Enter the actual Clipadi amount when a clip reaches 1,000 views. Clips below 1,000 views count as ₹0. YouTube estimated revenue is separate.</p><div class="tablewrap"><table class="table"><thead><tr><th>Clip</th><th>Campaign</th><th>Eligible views</th><th>Rate / 1K</th><th>Clipadi amount</th><th>YouTube estimated revenue</th><th>Status</th></tr></thead><tbody id="earningRows"></tbody></table></div></div>
   </section>
   <section id="settingsPage" class="hidden">
     <div class="card"><h2>Cloud sync setup</h2><p class="muted">Create a Supabase project, run the included schema.sql, then paste your project URL and anon key below. Sign in with the same account on your phone and PC.</p>
@@ -82,6 +82,7 @@ button,input,select,textarea{font:inherit}button{cursor:pointer}.shell{display:f
 <div class="field"><label>Comments</label><input id="fComments" type="number" min="0" value="0"></div>
 <div class="field"><label>Eligible views (Clipadi)</label><input id="fEligible" type="number" min="0" placeholder="Optional"></div>
 <div class="field"><label>Rate per 1,000 views (₹)</label><input id="fRate" type="number" min="0" step=".01" value="40"></div>
+<div class="field"><label>Clipadi earnings amount (₹)</label><input id="fClipadiEarnings" type="number" min="0" step=".01" placeholder="Enter actual amount" disabled><small class="muted" id="clipadiEarningsHint">Available after the clip reaches 1,000 views; counted as ₹0 before then.</small></div>
 <div class="field"><label>Clipadi status</label><select id="fStatus"><option>Published</option><option>Waiting for 1K</option><option>In review</option><option>Earning</option><option>Approved</option><option>Rejected</option><option>Campaign ended</option></select></div>
 <div class="field"><label>Opening / hook style</label><select id="fHook"><option>Strongest moment first</option><option>Question / curiosity</option><option>Dialogue / reaction</option><option>Other</option></select></div>
 <div class="field"><label>Duration category</label><select id="fLength"><option>20–30 seconds</option><option>Under 20 seconds</option><option>30–45 seconds</option><option>Over 45 seconds</option></select></div>
@@ -91,5 +92,5 @@ button,input,select,textarea{font:inherit}button{cursor:pointer}.shell{display:f
 <div class="field"><label>Start date</label><input id="cStart" type="date"></div><div class="field"><label>End date</label><input id="cEnd" type="date"></div>
 <div class="field"><label>Rate per 1,000 eligible views (₹)</label><input id="cRate" type="number" value="40" min="0" step=".01"></div><div class="field"><label>Campaign status</label><select id="cStatus"><option>Active</option><option>Paused</option><option>Ended</option></select></div>
 </div><div class="actions"><button type="button" class="btn secondary" id="cancelCampaign">Cancel</button><button class="btn">Save campaign</button></div></form></div></div>
-<script src="./app.js?v=2"></script>
+<script src="./app.js?v=3"></script>
 </body></html>
