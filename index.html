@@ -52,9 +52,7 @@ button,input,select,textarea{font:inherit}button{cursor:pointer}.shell{display:f
     <div class="section"><div class="section-head"><h2>Earning clips</h2></div><p class="muted">Enter the actual Clipadi amount when a clip reaches 1,000 views. Clips below 1,000 views count as ₹0. YouTube estimated revenue is separate.</p><div class="tablewrap"><table class="table"><thead><tr><th>Clip</th><th>Campaign</th><th>Eligible views</th><th>Rate / 1K</th><th>Clipadi amount</th><th>YouTube estimated revenue</th><th>Status</th></tr></thead><tbody id="earningRows"></tbody></table></div></div>
   </section>
   <section id="settingsPage" class="hidden">
-    <div class="card"><h2>Cloud sync setup</h2><p class="muted">Create a Supabase project, run the included schema.sql, then paste your project URL and anon key below. Sign in with the same account on your phone and PC.</p>
-      <div class="formgrid"><div class="field"><label>Supabase project URL</label><input id="sbUrl" placeholder="https://your-project.supabase.co"></div><div class="field"><label>Supabase anon / publishable key</label><input id="sbKey" placeholder="Public anon key"></div></div>
-      <div class="actions"><button class="btn secondary" id="disconnectCloud">Disconnect</button><button class="btn" id="connectCloud">Connect cloud</button></div>
+    <div class="card"><h2>Cloud sync</h2><p class="muted">Cloud sync connects automatically. Sign in with the same Clipadi account on your phone and PC to open your saved workspace.</p>
       <div id="authBox" class="hidden" style="margin-top:15px"><div class="formgrid"><div class="field"><label>Email</label><input id="authEmail" type="email"></div><div class="field"><label>Password</label><input id="authPassword" type="password"></div></div><div class="actions"><button class="btn secondary" id="signUp">Create account</button><button class="btn" id="signIn">Sign in</button><button class="btn danger" id="signOut">Sign out</button></div></div>
       <p class="muted" id="cloudStatus"></p>
     </div>
@@ -92,5 +90,5 @@ button,input,select,textarea{font:inherit}button{cursor:pointer}.shell{display:f
 <div class="field"><label>Start date</label><input id="cStart" type="date"></div><div class="field"><label>End date</label><input id="cEnd" type="date"></div>
 <div class="field"><label>Rate per 1,000 eligible views (₹)</label><input id="cRate" type="number" value="40" min="0" step=".01"></div><div class="field"><label>Campaign status</label><select id="cStatus"><option>Active</option><option>Paused</option><option>Ended</option></select></div>
 </div><div class="actions"><button type="button" class="btn secondary" id="cancelCampaign">Cancel</button><button class="btn">Save campaign</button></div></form></div></div>
-<script src="./app.js?v=5"></script>
+<script src="./app.js?v=6"></script>
 </body></html>
