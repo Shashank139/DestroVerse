@@ -23,16 +23,23 @@ button,input,select,textarea{font:inherit}button{cursor:pointer}.shell{display:f
     <button data-page="campaigns">◷ Campaigns</button>
     <button data-page="channels">◎ Channels</button>
     <button data-page="earnings">₹ Earnings</button>
+    <button data-page="leaderboard">🏆 Leaderboard</button>
     <button data-page="settings">⚙ Settings & backup</button>
   </nav>
 </aside>
 <main class="main">
-  <div class="top"><div><div class="muted" id="today"></div><h1 id="pageTitle">Overview</h1></div><div class="tabs"><span class="pill" id="syncBadge">Local mode · not synced</span><button class="btn" id="addClipTop">+ Add clip</button></div></div>
-  <div id="cloudNotice" class="notice">Cloud sync is not connected yet. Your entries are saved in this browser. Connect Supabase under Settings to sync across iPhone and PC.</div>
+  <div class="top"><div><div class="muted" id="today"></div><h1 id="pageTitle">Overview</h1></div><div class="tabs"><span class="pill" id="syncBadge">Local mode · not synced</span></div></div>
+  <div id="cloudNotice" class="notice">Sign in to Cloud Sync from Overview to sync your workspace across iPhone and PC.</div>
   <section id="overviewPage">
+    <div class="card" style="margin-bottom:18px"><div class="section-head"><h2>Cloud sync</h2><button class="btn secondary" id="ytRefreshTop">Refresh video stats</button></div><p class="muted">Sign in once to open your saved workspace. Connected YouTube channels are available on this account.</p><div id="authBox" class="hidden" style="margin-top:15px"><div id="authFields"><div class="formgrid"><div class="field"><label>Email</label><input id="authEmail" type="email"></div><div class="field"><label>Password</label><input id="authPassword" type="password"></div></div><div class="actions"><button class="btn secondary" id="signUp">Create account</button><button class="btn" id="signIn">Sign in</button></div></div><div class="actions"><button class="btn danger" id="signOut">Sign out</button></div></div><p class="muted" id="cloudStatus"></p><p class="muted" id="ytRefreshStatus"></p></div>
     <div class="grid" id="overviewMetrics"></div>
     <div class="section"><div class="section-head"><h2>Channel performance</h2><span class="muted">All-time records</span></div><div class="channels" id="channelCards"></div></div>
     <div class="section"><div class="section-head"><h2>Recent clips</h2><button class="btn secondary" data-go="clips">View all</button></div><div class="tablewrap"><table class="table"><thead><tr><th>Clip</th><th>Channel</th><th>Views</th><th>1K progress</th><th>Status</th></tr></thead><tbody id="recentRows"></tbody></table></div></div>
+  </section>
+  <section id="leaderboardPage" class="hidden">
+    <div class="section-head"><h2>All users · top videos</h2><button class="btn secondary" id="leaderboardRefresh">Refresh leaderboard</button></div>
+    <p class="muted">Videos are ranked by YouTube views. Clip title, channel name, video link, publish date, views, and manually entered Clipadi earnings appear here. Account email stays private.</p>
+    <div class="tablewrap"><table class="table"><thead><tr><th>Rank</th><th>Video</th><th>Channel</th><th>Creator</th><th>Published</th><th>Views</th><th>Clipadi earnings</th></tr></thead><tbody id="leaderboardRows"></tbody></table></div>
   </section>
   <section id="clipsPage" class="hidden">
     <div class="section-head"><h2>Clip performance log</h2><button class="btn" id="addClip">+ Add clip</button></div>
@@ -51,10 +58,7 @@ button,input,select,textarea{font:inherit}button{cursor:pointer}.shell{display:f
     <div class="section"><div class="section-head"><h2>Earning clips</h2></div><p class="muted">Clips below 1,000 views wait for the threshold. Once they reach 1,000, they move to In review. Mark a clip Earning till now after it is approved, then enter its actual Clipadi amount. YouTube estimated revenue is separate.</p><div class="tablewrap"><table class="table"><thead><tr><th>Clip</th><th>Campaign</th><th>Eligible views</th><th>Rate / 1K</th><th>Clipadi amount</th><th>YouTube estimated revenue</th><th>Status</th></tr></thead><tbody id="earningRows"></tbody></table></div></div>
   </section>
   <section id="settingsPage" class="hidden">
-    <div class="card"><h2>Cloud sync</h2><p class="muted">Cloud sync connects automatically. Sign in with the same Clipadi account on your phone and PC to open your saved workspace.</p>
-      <div id="authBox" class="hidden" style="margin-top:15px"><div id="authFields"><div class="formgrid"><div class="field"><label>Email</label><input id="authEmail" type="email"></div><div class="field"><label>Password</label><input id="authPassword" type="password"></div></div><div class="actions"><button class="btn secondary" id="signUp">Create account</button><button class="btn" id="signIn">Sign in</button></div></div><div class="actions"><button class="btn danger" id="signOut">Sign out</button></div></div>
-      <p class="muted" id="cloudStatus"></p>
-    </div>
+    <div class="card"><h2>Cloud sync</h2><p class="muted">Cloud sync connects automatically and restores your saved session when this browser is signed in. <button class="btn secondary" data-go="overview">Open sign-in on Overview</button></p></div>
     <div class="card section"><h2>Data backup</h2><p class="muted">Export or import your clip records. Campaigns are managed in the shared Clipadi campaign list.</p><div class="actions"><button class="btn secondary" id="exportData">Export backup</button><label class="btn secondary">Import backup<input type="file" id="importData" accept=".json,application/json" hidden></label></div></div>
     <div class="card section"><h2>YouTube performance and earnings</h2><p class="muted">Connect up to four YouTube channels once. Clipadi Analytics stores each renewable read-only permission securely in Supabase, so the connection can work after refreshes and on your other devices. Channel names are read from the connected accounts.</p><div class="field"><label>YouTube channel slot</label><select id="ytSlot"><option value="1">YouTube channel 1</option><option value="2">YouTube channel 2</option><option value="3">YouTube channel 3</option><option value="4">YouTube channel 4</option></select></div><p class="muted">You must be signed in to Cloud sync. Google may ask you to approve read-only access again if you revoke permission or Google expires the connection.</p><div class="actions"><button class="btn secondary" id="ytDisconnect">Disconnect selected YouTube channel</button><button class="btn" id="ytConnect">Connect selected YouTube channel</button><button class="btn secondary" id="ytRefresh">Refresh video stats</button></div><p class="muted" id="ytStatus">Sign in to Cloud sync, then connect each YouTube channel slot once.</p></div>
     <div class="card section"><h2>Experiment defaults</h2><p class="muted">Your current test: strongest moment first · 20–30 seconds · 2 uploads per day · 1,000 eligible views per clip.</p></div>
@@ -70,8 +74,6 @@ button,input,select,textarea{font:inherit}button{cursor:pointer}.shell{display:f
 <div class="field"><label>Published date</label><input id="fDate" type="date" readonly></div>
 <div class="field"><label>YouTube Shorts URL *</label><input id="fUrl" type="url" required placeholder="https://youtube.com/shorts/..." autocomplete="url"><small class="muted" id="clipFetchStatus">Choose a channel and paste a Shorts link to fetch its details.</small></div>
 <div class="field"><label>Current views</label><input id="fViews" type="number" readonly placeholder="Fetched from YouTube"></div>
-<div class="field"><label>Shown in feed</label><input id="fFeed" type="text" readonly value="Not provided by YouTube API"></div>
-<div class="field"><label>Stayed to watch (%)</label><input id="fStayed" type="text" readonly value="Not provided by YouTube API"></div>
 <div class="field"><label>Video duration (seconds)</label><input id="fVideoDuration" type="text" readonly placeholder="Fetched from YouTube"></div>
 <div class="field"><label>Average view duration (seconds)</label><input id="fAvgDuration" type="text" readonly placeholder="Fetched from YouTube Analytics"></div>
 <div class="field"><label>Average viewed (%)</label><input id="fViewed" type="text" readonly placeholder="Fetched from YouTube Analytics"></div>
@@ -85,5 +87,5 @@ button,input,select,textarea{font:inherit}button{cursor:pointer}.shell{display:f
 <div class="field"><label>Start date</label><input id="cStart" type="date"></div><div class="field"><label>End date</label><input id="cEnd" type="date"></div>
 <div class="field"><label>Rate per 1,000 eligible views (₹)</label><input id="cRate" type="number" value="40" min="0" step=".01"></div><div class="field"><label>Campaign status</label><select id="cStatus"><option>Active</option><option>Paused</option><option>Ended</option></select></div>
 </div><div class="actions"><button type="button" class="btn secondary" id="cancelCampaign">Cancel</button><button class="btn">Save campaign</button></div></form></div></div>
-<script src="./app.js?v=12"></script>
+<script src="./app.js?v=13"></script>
 </body></html>
