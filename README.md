@@ -9,6 +9,7 @@ Clipadi Analytics tracks clips, connected YouTube channels, shared campaigns, pe
 - Up to four persistent, read-only YouTube channel connections per Clipadi account
 - Channel performance based on the signed-in user's connected YouTube channels
 - Add clips using a required YouTube URL; supported video statistics are fetched automatically
+- Personalized growth insights from the user's own clip performance, including views gained since refresh, engaged-view rate, retention, audience response, subscriber conversion, and Clipadi review follow-up
 - Shared campaign catalogue: the Clipadi campaign manager publishes campaigns and users choose one when adding a clip
 - Videos below 1,000 views show as Waiting for 1K; at 1,000 they move to In review; manually mark approved clips as Earning till now
 - Manual Clipadi earnings, separate from YouTube estimated revenue

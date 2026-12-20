@@ -33,6 +33,7 @@ button,input,select,textarea{font:inherit}button{cursor:pointer}.shell{display:f
   <section id="overviewPage">
     <div class="card" style="margin-bottom:18px"><div class="section-head" style="margin-bottom:0"><div class="tabs"><button class="btn secondary" id="ytRefreshTop">Refresh video stats</button><button class="btn danger hidden" id="signOut">Sign out</button></div></div><div id="authBox" class="hidden" style="margin-top:15px"><div id="authFields"><div class="formgrid"><div class="field"><label>Email</label><input id="authEmail" type="email"></div><div class="field"><label>Password</label><input id="authPassword" type="password"></div></div><div class="actions"><button class="btn secondary" id="signUp">Create account</button><button class="btn" id="signIn">Sign in</button></div></div></div></div>
     <div class="grid" id="overviewMetrics"></div>
+    <div class="section"><div class="section-head"><h2>Growth insights</h2><span class="muted">Based on your clips</span></div><div class="grid" id="growthInsights"></div></div>
     <div class="section"><div class="section-head"><h2>Channel performance</h2><span class="muted">All-time records</span></div><div class="channels" id="channelCards"></div></div>
     <div class="section"><div class="section-head"><h2>Recent clips</h2><button class="btn secondary" data-go="clips">View all</button></div><div class="tablewrap"><table class="table"><thead><tr><th>Clip</th><th>Channel</th><th>Views</th><th>1K progress</th><th>Status</th></tr></thead><tbody id="recentRows"></tbody></table></div></div>
   </section>
@@ -44,7 +45,7 @@ button,input,select,textarea{font:inherit}button{cursor:pointer}.shell{display:f
   <section id="clipsPage" class="hidden">
     <div class="section-head"><h2>Clip performance log</h2><button class="btn" id="addClip">+ Add clip</button></div>
     <div class="tabs" style="margin-bottom:12px"><button class="active" data-filter="All">All</button><button data-filter="Waiting for 1K">Waiting for 1K</button><button data-filter="In review">In review</button><button data-filter="Earning till now">Earning till now</button><button data-filter="Rejected">Rejected</button></div>
-    <div class="tablewrap"><table class="table"><thead><tr><th>Clip / source</th><th>Channel</th><th>Campaign</th><th>Views</th><th>Likes</th><th>Comments</th><th>Engaged views</th><th>Avg view duration</th><th>Viewed %</th><th>1K</th><th>Status</th><th></th></tr></thead><tbody id="clipRows"></tbody></table></div>
+    <div class="tablewrap"><table class="table"><thead><tr><th>Clip / source</th><th>Channel</th><th>Campaign</th><th>Views</th><th>Likes</th><th>Comments</th><th>Shares</th><th>Subscribers gained</th><th>Engaged views</th><th>Avg view duration</th><th>Viewed %</th><th>1K</th><th>Status</th><th></th></tr></thead><tbody id="clipRows"></tbody></table></div>
   </section>
   <section id="campaignsPage" class="hidden">
     <div class="section-head"><h2>Campaigns</h2><button class="btn hidden" id="addCampaign">+ Add campaign</button></div>
@@ -87,5 +88,5 @@ button,input,select,textarea{font:inherit}button{cursor:pointer}.shell{display:f
 <div class="field"><label>Start date</label><input id="cStart" type="date"></div><div class="field"><label>End date</label><input id="cEnd" type="date"></div>
 <div class="field"><label>Rate per 1,000 eligible views (₹)</label><input id="cRate" type="number" value="40" min="0" step=".01"></div><div class="field"><label>Campaign status</label><select id="cStatus"><option>Active</option><option>Paused</option><option>Ended</option></select></div>
 </div><div class="actions"><button type="button" class="btn secondary" id="cancelCampaign">Cancel</button><button class="btn">Save campaign</button></div></form></div></div>
-<script src="./app.js?v=15"></script>
+<script src="./app.js?v=16"></script>
 </body></html>
