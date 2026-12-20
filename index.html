@@ -23,6 +23,7 @@ button,input,select,textarea{font:inherit}button{cursor:pointer}.shell{display:f
     <button data-page="campaigns">◷ Campaigns</button>
     <button data-page="channels">◎ Channels</button>
     <button data-page="earnings">₹ Earnings</button>
+    <button data-page="insights">✦ Insights</button>
     <button data-page="leaderboard">🏆 Leaderboard</button>
     <button data-page="settings">⚙ Settings & backup</button>
   </nav>
@@ -33,7 +34,6 @@ button,input,select,textarea{font:inherit}button{cursor:pointer}.shell{display:f
   <section id="overviewPage">
     <div class="card" style="margin-bottom:18px"><div class="section-head" style="margin-bottom:0"><div class="tabs"><button class="btn secondary" id="ytRefreshTop">Refresh video stats</button><button class="btn danger hidden" id="signOut">Sign out</button></div></div><div id="authBox" class="hidden" style="margin-top:15px"><div id="authFields"><div class="formgrid"><div class="field"><label>Email</label><input id="authEmail" type="email"></div><div class="field"><label>Password</label><input id="authPassword" type="password"></div></div><div class="actions"><button class="btn secondary" id="signUp">Create account</button><button class="btn" id="signIn">Sign in</button></div></div></div></div>
     <div class="grid" id="overviewMetrics"></div>
-    <div class="section"><div class="section-head"><h2>Growth insights</h2><span class="muted">Based on your clips</span></div><div class="grid" id="growthInsights"></div></div>
     <div class="section"><div class="section-head"><h2>Channel performance</h2><span class="muted">All-time records</span></div><div class="channels" id="channelCards"></div></div>
     <div class="section"><div class="section-head"><h2>Recent clips</h2><button class="btn secondary" data-go="clips">View all</button></div><div class="tablewrap"><table class="table"><thead><tr><th>Clip</th><th>Channel</th><th>Views</th><th>1K progress</th><th>Status</th></tr></thead><tbody id="recentRows"></tbody></table></div></div>
   </section>
@@ -42,10 +42,15 @@ button,input,select,textarea{font:inherit}button{cursor:pointer}.shell{display:f
     <p class="muted">Videos are ranked by YouTube views. Clip title, channel name, video link, publish date, views, and manually entered Clipadi earnings appear here. Account email stays private.</p>
     <div class="tablewrap"><table class="table"><thead><tr><th>Rank</th><th>Video</th><th>Channel</th><th>Creator</th><th>Published</th><th>Views</th><th>Clipadi earnings</th></tr></thead><tbody id="leaderboardRows"></tbody></table></div>
   </section>
+  <section id="insightsPage" class="hidden">
+    <p class="muted">Private to your workspace. Insights compare your own clips, show sample sizes, and skip zero values as winners.</p>
+    <div class="section"><div class="section-head"><h2>Growth signals</h2><span class="muted">Current clip performance</span></div><div class="grid" id="growthInsights"></div></div>
+    <div class="section"><div class="section-head"><h2>Longer-term patterns</h2><span class="muted">Refresh stats regularly to build history</span></div><div class="grid" id="advancedInsights"></div></div>
+  </section>
   <section id="clipsPage" class="hidden">
     <div class="section-head"><h2>Clip performance log</h2><button class="btn" id="addClip">+ Add clip</button></div>
     <div class="tabs" style="margin-bottom:12px"><button class="active" data-filter="All">All</button><button data-filter="Waiting for 1K">Waiting for 1K</button><button data-filter="In review">In review</button><button data-filter="Earning till now">Earning till now</button><button data-filter="Rejected">Rejected</button></div>
-    <div class="tablewrap"><table class="table"><thead><tr><th>Clip / source</th><th>Channel</th><th>Campaign</th><th>Views</th><th>Likes</th><th>Comments</th><th>Shares</th><th>Subscribers gained</th><th>Engaged views</th><th>Avg view duration</th><th>Viewed %</th><th>1K</th><th>Status</th><th></th></tr></thead><tbody id="clipRows"></tbody></table></div>
+    <div class="tablewrap"><table class="table"><thead><tr><th>Clip / source</th><th>Channel</th><th>Campaign</th><th>Topic / series</th><th>Views</th><th>Likes</th><th>Comments</th><th>Shares</th><th>Subscribers gained</th><th>Engaged views</th><th>Avg view duration</th><th>Viewed %</th><th>1K</th><th>Status</th><th></th></tr></thead><tbody id="clipRows"></tbody></table></div>
   </section>
   <section id="campaignsPage" class="hidden">
     <div class="section-head"><h2>Campaigns</h2><button class="btn hidden" id="addCampaign">+ Add campaign</button></div>
@@ -69,7 +74,8 @@ button,input,select,textarea{font:inherit}button{cursor:pointer}.shell{display:f
 </div>
 
 <div class="modal" id="clipModal"><div class="dialog"><h2 id="clipModalTitle">Add clip</h2><form id="clipForm"><input type="hidden" id="clipId"><div class="formgrid">
-<div class="field"><label>Clip title</label><input id="fTitle" placeholder="Auto-filled from YouTube; you can edit it"></div>
+<input type="hidden" id="fPublishedAt"><div class="field"><label>Clip title</label><input id="fTitle" placeholder="Auto-filled from YouTube; you can edit it"></div>
+<div class="field"><label>Topic / series (optional)</label><input id="fTopic" placeholder="e.g. business stories or New Year songs"></div>
 <div class="field"><label>Channel *</label><select id="fYtSlot" required><option value="">Select a connected channel</option></select></div>
 <div class="field"><label>Campaign</label><select id="fCampaign"></select></div>
 <div class="field"><label>Published date</label><input id="fDate" type="date" readonly></div>
@@ -88,5 +94,5 @@ button,input,select,textarea{font:inherit}button{cursor:pointer}.shell{display:f
 <div class="field"><label>Start date</label><input id="cStart" type="date"></div><div class="field"><label>End date</label><input id="cEnd" type="date"></div>
 <div class="field"><label>Rate per 1,000 eligible views (₹)</label><input id="cRate" type="number" value="40" min="0" step=".01"></div><div class="field"><label>Campaign status</label><select id="cStatus"><option>Active</option><option>Paused</option><option>Ended</option></select></div>
 </div><div class="actions"><button type="button" class="btn secondary" id="cancelCampaign">Cancel</button><button class="btn">Save campaign</button></div></form></div></div>
-<script src="./app.js?v=19"></script>
+<script src="./app.js?v=20"></script>
 </body></html>
