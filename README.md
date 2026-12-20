@@ -11,7 +11,7 @@ Clipadi Analytics tracks clips, connected YouTube channels, shared campaigns, pe
 - Add clips using a required YouTube URL; supported video statistics are fetched automatically
 - Personalized growth insights from the user's own clip performance, including views gained since refresh, engaged-view rate, retention, audience response, subscriber conversion, and Clipadi review follow-up
 - Refresh result and time shown at the top of Overview; manual refresh updates full available analytics and earnings, while basic YouTube video stats refresh automatically every 10 minutes on the server, even when the page is closed
-- Overview metrics, channel cards, and recent clip rows show two separate change lines: bold change since the last manual refresh and normal-weight change since the previous automatic refresh; an em dash marks a comparison that has not run yet
+- Overview metrics, channel cards, and recent clip rows show two separate change lines: bold change since the last manual refresh and normal-weight change since the previous automatic refresh. A manual refresh resets only the bold comparison; the automatic value stays until the next scheduled refresh. An em dash marks a comparison that has not run yet
 - Separate Insights page with same-age snapshots, recent view pace, slowdown and 1K estimates, duration/campaign/channel/weekday/topic comparisons, and manual Clipadi earnings yield. History starts with the first refresh after this update, so time-based comparisons need enough later refreshes.
 - Optional topic or series labels; per-clip daily refresh history is saved with the private cloud workspace and included in JSON backups
 - Shared campaign catalogue: the Clipadi campaign manager publishes campaigns and users choose one when adding a clip
